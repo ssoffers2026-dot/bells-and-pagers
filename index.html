@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنظمة النداء الذكية وبياجر العملاء | ارفع كفاءة مشروعك وزد أرباحك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0f172a; 
+            --accent-gold: #d4af37;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --whatsapp-green: #25D366;
+            --call-blue: #0ea5e9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 80px; 
+        }
+
+        /* تنسيقات الهيدر الاحترافي (Glassmorphism) */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .header-cta .btn {
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+        }
+
+        .header-cta .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(15, 23, 42, 0.25);
+        }
+
+        /* قسم البطل (Hero Section) المعدل */
+        .hero {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 50px 20px 70px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* الأزرار العامة للتفاعل (تعديل لتظهر بصف واحد في الجوال) */
+        .cta-container {
+            display: flex;
+            flex-direction: row; /* عرض الأزرار بجانب بعضها دائما */
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            flex: 1; /* توزيع المساحة بالتساوي على الزرين */
+            padding: 12px 5px; /* تقليل المسافة الداخلية لتناسب الشاشات الصغيرة */
+            font-size: 0.9rem; /* تصغير الخط قليلا للجوال */
+            font-weight: 700;
+            border-radius: 12px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-call {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-call:hover {
+            background-color: #ffffff;
+            color: var(--primary-color);
+        }
+
+        /* --- قسم المشكلة والحل --- */
+        .pain-points {
+            padding: 50px 15px;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            border-radius: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        /* جعل الكروت عنصرين في الجوال */
+        .pain-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .pain-card {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-right: 4px solid #ef4444;
+            text-align: right;
+            transition: transform 0.3s ease;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pain-card i {
+            color: #ef4444;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .pain-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--primary-color);
+        }
+
+        .pain-card p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* --- قسم استعراض المنتجات --- */
+        .products {
+            padding: 50px 15px;
+            background: #ffffff;
+        }
+
+        .category-title {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 8px;
+            margin: 40px 0 20px 0;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+        }
+
+        /* جعل المنتجات عنصرين في الجوال */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .product-img-wrapper {
+            background-color: #f8fafc;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .product-img-wrapper img {
+            max-width: 100%;
+            height: 120px; /* تصغير الصورة لتناسب الجوال 2 بعمود */
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 12px;
+            text-align: right;
+            flex: 1;
+        }
+
+        .product-info h3 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .product-info p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .features-list li i {
+            color: #10b981;
+            margin-top: 3px;
+        }
+
+        /* --- قسم المميزات التنافسية --- */
+        .features-section {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 15px;
+            text-align: center;
+        }
+
+        .features-section .section-title {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        /* جعل المميزات عنصرين في الجوال */
+        .features-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-item i {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .feature-item h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feature-item p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* --- قسم الـ CTA النهائي --- */
+        .final-cta {
+            padding: 60px 20px;
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('images/1760400901094.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .final-cta p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        /* --- فوتر الصفحة --- */
+        footer {
+            background: #020617;
+            color: #64748b;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* الأزرار الثابتة في أسفل شاشة الجوال */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            padding: 12px 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            z-index: 2000;
+        }
+
+        .sticky-btn {
+            padding: 14px 10px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            transition: transform 0.2s;
+        }
+        
+        .sticky-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sticky-whatsapp {
+            background-color: var(--whatsapp-green);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .sticky-call {
+            background-color: var(--call-blue);
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+        }
+
+        /* --- تحسين العرض وإعادة الأحجام للشاشات الأكبر (التابلت والكمبيوتر) --- */
+        @media (min-width: 768px) {
+            .hero {
+                flex-direction: row;
+                text-align: right;
+                justify-content: space-between;
+                padding: 80px 50px;
+                gap: 50px;
+            }
+            .hero-content {
+                text-align: right;
+                flex: 1;
+            }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.2rem; }
+            .hero-image {
+                flex: 1;
+                margin: 0;
+            }
+            
+            /* إعادة الأزرار لحجمها الطبيعي في الكمبيوتر */
+            .cta-container {
+                margin: 0;
+            }
+            .btn {
+                padding: 16px 20px;
+                font-size: 1.1rem;
+                gap: 10px;
+            }
+
+            /* إعادة أحجام قسم المشكلة والحل للديسكتوب */
+            .pain-cards {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 25px;
+            }
+            .pain-card { padding: 25px; border-right: 5px solid #ef4444; }
+            .pain-card i { font-size: 1.5rem; }
+            .pain-card h4 { font-size: 1.2rem; }
+            .pain-card p { font-size: 0.95rem; }
+
+            /* إعادة أحجام المنتجات للديسكتوب */
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            .product-card { border-radius: 20px; }
+            .product-img-wrapper { padding: 25px; }
+            .product-img-wrapper img { height: 200px; }
+            .product-info { padding: 25px; }
+            .product-info h3 { font-size: 1.25rem; }
+            .product-info p { font-size: 0.95rem; margin-bottom: 20px; }
+            .features-list li { font-size: 0.9rem; gap: 10px; }
+
+            /* إعادة أحجام المميزات للديسكتوب */
+            .features-wrapper {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 30px;
+            }
+            .feature-item { padding: 25px; }
+            .feature-item i { font-size: 2.5rem; margin-bottom: 15px; }
+            .feature-item h5 { font-size: 1.2rem; }
+            .feature-item p { font-size: 0.95rem; }
+
+            .category-title { font-size: 1.15rem; padding: 10px 20px; }
+
+            .sticky-footer {
+                display: none; 
+            }
+            body {
+                padding-bottom: 0; 
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">مؤسسة عروض <span>للأنظمة</span></div>
+        <div class="header-cta">
+            <a href="tel:0571025752" class="btn"><i class="fa-solid fa-phone"></i> اتصل بنا</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>لا تجعل زبونك ينتظر! نظّم خدمتك وزد <span>أرباحك بلمسة زر</span> 🚀</h1>
+            <p>أحدث أنظمة بياجر نداء العملاء وأجراس الطاولة الذكية للمطاعم، المقاهي، واللاونجات في المملكة العربية السعودية. سرعة، هدوء، واحترافية تليق ببراندك.</p>
+            <div class="cta-container">
+                <a href="https://wa.me/966571025752" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> اطلب عبر الواتساب
+                </a>
+                <a href="tel:0571025752" class="btn btn-call">
+                    <i class="fa-solid fa-phone-flip"></i> اتصل هاتفياً الآن
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <img src="images/mainimage.png" alt="أجراس طاولة وأنظمة نداء ذكية للعملاء">
+        </div>
+    </section>
+
+    <section class="pain-points">
+        <h2 class="section-title">ليش تحتاج هذه الأنظمة في مشروعك؟</h2>
+        <div class="pain-cards">
+            <div class="pain-card">
+                <i class="fa-solid fa-users-slash"></i>
+                <h4>تكدس وازدحام الكاشير</h4>
+                <p>صوت النداء العالي يسبب فوضى وإزعاج في صالة الطعام ويقلل من راحة زبائنك وتجربتهم.</p>
+            </div>
+            <div class="pain-card">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <h4>تأخر تلبية طلبات الطاولات</h4>
+                <p>صعوبة نداء الويترز من قِبل الزبائن خصوصاً في الجلسات الخارجية البعيدة أو أقسام الـ VIP.</p>
+            </div>
+            <div class="pain-card">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <h4>خسارة مبيعات إضافية</h4>
+                <p>تأخر طلب الفاتورة أو تجديد الطلبات (مثل المشروبات) يتسبب في خسارة دوران الطاولات سريعاً.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <h2 class="section-title" style="text-align: center;">تصفح منتجاتنا الذكية</h2>
+
+        <div style="text-align: right;"><span class="category-title">1. أنظمة بياجر نداء العملاء (Guest Paging)</span></div>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/1760389233653.png" alt="نظام بياجر عمودي">
+                </div>
+                <div class="product-info">
+                    <h3>النظام العمودي الذكي المتكامل</h3>
+                    <p>التصميم الإنسيابي الأكثر طلباً للمقاهي ومطاعم الوجبات السريعة لتنظيم تسليم الطلبات بمرونة تامة.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> قاعدة شحن عمودية موفرة للمساحة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> لوحة مفاتيح مدمجة وسهلة الاستخدام</li>
+                        <li><i class="fa-solid fa-circle-check"></i> تنبيه فوري بالاهتزاز والإضاءة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/1760400901094.png" alt="نظام بياجر دائرية">
+                </div>
+                <div class="product-info">
+                    <h3>نظام البياجر الدائرية المزدوج</h3>
+                    <p>مثالي للمشاريع ذات الكثافة العالية والطلب المرتفع. يدعم شحن عدد كبير من البيجرات في وقت واحد وبمدى واسع.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> مجموعتان شحن متكاملتان</li>
+                        <li><i class="fa-solid fa-circle-check"></i> إرسال قوي يخترق العوازل والجدران</li>
+                        <li><i class="fa-solid fa-circle-check"></i> لوحة تحكم رقمية منفصلة ومتينة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/1760401359364.png" alt="بيجر دائري مقاوم للصدمات">
+                </div>
+                <div class="product-info">
+                    <h3>بيجر التنبيه عالي المقاومة</h3>
+                    <p>جهاز نداء فردي صُنع خصيصاً للاستخدام الشاق اليومي بفضل هيكله الممتص للصدمات لحمايته من السقوط.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> إطار مطاطي متين واقي من السقوط</li>
+                        <li><i class="fa-solid fa-circle-check"></i> إضاءات LED دائرية ملفتة ومميزة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> مقاوم لانسكاب السوائل الخفيفة</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/1760394416949.png" alt="منصة شحن البياجر">
+                </div>
+                <div class="product-info">
+                    <h3>قاعدة الشحن الذكي الممتدة</h3>
+                    <p>منصة شحن ذكية لتنظيم وتغذية بياجر النداء بدقة لضمان جاهزية الأجهزة طوال شفت العمل.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> توزيع طاقة ذكي وآمن للبطاريات</li>
+                        <li><i class="fa-solid fa-circle-check"></i> مؤشر رقمي لسهولة التوجيه والنداء</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: right;"><span class="category-title">2. أجراس الطاولة وساعات نداء الموظفين</span></div>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/IMG-20251010-WA0016.jpg" alt="جرس طاولة VIP متعدد الوظائف">
+                </div>
+                <div class="product-info">
+                    <h3>جرس الطاولة الذكي المتعدد (VIP)</h3>
+                    <p>أفضل حل للاونجات والمطاعم الفاخرة لطلب خدمات محددة بدقة وعناية تامة دون إزعاج الآخرين.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> زر طلب الخدمة (Order) والطلب الكلاسيكي</li>
+                        <li><i class="fa-solid fa-circle-check"></i> زر مخصص لطلب الفاتورة والدفع (Pay)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> زر مخصص للاونجات للمساعدة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> زر إلغاء الطلب (Cancel) لمنع التكرار</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/IMG-20251010-WA0018 - Copy (2).jpg" alt="شاشة الاستقبال والنداء المركزية الكبيرة">
+                </div>
+                <div class="product-info">
+                    <h3>شاشة استقبال النداءات المركزية</h3>
+                    <p>لوحة عرض جدارية ذكية ومثالية للمطابخ ومناطق تحضير الطلبات لتلقي نداءات الطاولات وتوزيع المهام فوراً.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> شاشة LED واضحة من مسافات بعيدة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> متوافقة مع تصنيف كافة الخدمات</li>
+                        <li><i class="fa-solid fa-circle-check"></i> هوائي معدني مدمج لالتقاط المسافات</li>
+                        <li><i class="fa-solid fa-circle-check"></i> تدعم التنبيهات الصوتية للاستجابة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/1760389108861.png" alt="ساعة استقبال الموظف">
+                </div>
+                <div class="product-info">
+                    <h3>ساعة استقبال النداءات للموظف</h3>
+                    <p>يتم ارتدائها من قِبل المباشرين (الويترز) لتلقي إشعارات النداء من الطاولات بلحظتها وبكل هدوء.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> شاشة رقمية واضحة لرقم الطاولة والخدمة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> تنبيه صامت بالاهتزاز عالي الكفاءة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> سوار مريح وعمر بطارية طويل</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/IMG-20251010-WA0017.jpg" alt="جرس نداء كلاسيكي">
+                </div>
+                <div class="product-info">
+                    <h3>جرس النداء الكلاسيكي الأنيق</h3>
+                    <p>تصميم ناعم وبسيط باللون الأبيض والإطار الذهبي يناسب المقاهي المودرن والديكورات العصرية.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> خفيف الوزن وسهل التثبيت على الطاولة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> استجابة سريعة بلمسة واحدة</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: right;"><span class="category-title">3. أجهزة التغطية وتوسيع المدى</span></div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="images/1760391876093.png" alt="مقوي الإشارة لاسلكي">
+                </div>
+                <div class="product-info">
+                    <h3>جهاز تقوية الإرسال وتوسيع النطاق</h3>
+                    <p>هل مشروعك كبير أو يحتوي على طوابق متعددة وجلسات خارجية ممتدة؟ هذا الجهاز هو الحل لضمان عدم ضياع أي إشارة.</p>
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-circle-check"></i> هوائيات مزدوجة لتغطية فائقة المدى</li>
+                        <li><i class="fa-solid fa-circle-check"></i> يضاعف مسافة الإرسال لمنع انقطاع النداءات</li>
+                        <li><i class="fa-solid fa-circle-check"></i> متوافق مع كافة البياجر والأجراس</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title">ليش تشري من عندنا؟</h2>
+        <div class="features-wrapper">
+            <div class="feature-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h5>ضمان حقيقي معتمد</h5>
+                <p>نوفر ضمان على كافة الأجهزة ضد العيوب المصنعية لتطمئن.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-bolt"></i>
+                <h5>جاهز للتشغيل فوراً</h5>
+                <p>برمجة مسبقة وسهولة تامة بالتركيب والتشغيل (Plug & Play).</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h5>شحن سريع للمملكة</h5>
+                <p>توصيل آمن وسريع لمشروعك أينما كنت في مناطق ومدن السعودية.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-headset"></i>
+                <h5>دعم فني متكامل</h5>
+                <p>فريقنا معك دائماً للإجابة على استفساراتك وخدمتك بعد البيع.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2>انقل تجربة عملائك لمستوى أعلى من الاحترافية والراحة!</h2>
+        <p>تواصل معنا الآن، واحصل على العرض الأنسب لمساحة وحجم مشروعك.</p>
+        <div class="cta-container">
+            <a href="https://wa.me/966571025752" class="btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> اطلب الآن عبر الواتساب
+            </a>
+            <a href="tel:0571025752" class="btn btn-call" style="background: none; color: white; border-color: white;">
+                <i class="fa-solid fa-phone-flip"></i> اتصل بنا هاتفياً: 0571025752
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 لمؤسسة عروض الأنظمة الأمنية</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">نشحن بكفاءة لجميع مدن ومناطق المملكة العربية السعودية 🇸🇦</p>
+    </footer>
+
+   
+
+</body>
+</html>
